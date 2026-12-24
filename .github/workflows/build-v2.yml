@@ -1,1 +1,81 @@
+name: Build KillAura v2
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Unpack project
+        run: |
+          base64 -d <<'EOF' | tar -xz
+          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
+          EOF
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Build
+        run: gradle build --no-daemon --stacktrace
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: killaura-jar
+          path: build/libs/killaura-*.jar
 
